@@ -1,5 +1,12 @@
 # 更新记录
 
+## 0.3.3
+
+- 修复 `tick()` 误传 `current.phase` 字符串给 `runTransition` 导致自动预警、自动停启与宽限计时器全部失效的问题
+- 为 `/state`、`/action`、`/config` 路由补充环回/CSRF 护栏、`Content-Type: application/json` 校验及 `readBody` 流分块与 400/413 错误处理
+- 修复设置页节假日覆盖 `days` 无法删除条目、数值配置空值被转为 `0`、长假期间 4 天扫描上限过短的问题
+- 修复英文界面下因误判 `ctx.locale.t` 导致导航标题无法本地化的问题
+
 ## 0.3.2
 
 - 新增 `~/.dsh/dsh-peak-guard/state.json` 阶段快照（每次 tick 与启动时写入）：`phase`、`nextChangeAt`、`nextPeakStartAt`、`nextOffpeakStartAt`、`workday`、`lastAction`
